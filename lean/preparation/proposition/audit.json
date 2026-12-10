@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint n = 1 is included. The natural value n = 0 lies outside the positive domain of the statement.",
+      "clause": "positive-index-domain",
+      "conclusion": "For each positive n the consequent is the complete adjacency biconditional comparing the moduli n and n + 1.",
+      "definitions": "The manuscript uses n for the modulus h from %N and for the candidate sequence member k from Eldar’s fifth %C.",
+      "dependencies": "The binder uses the natural-number order and successor from Mathlib. The target formulas use the locally declared mean.",
+      "hypotheses": "The sole domain premise 1 ≤ n is equivalent to positivity on ℕ. It also ensures 1 ≤ n + 1.",
+      "nonvacuity": "The domain contains 1 and every successor, and both means are defined as rational quotients with positive denominators.",
+      "quantifiers": "The target universally quantifies over every natural n with 1 ≤ n, which is the complete positive-index domain.",
+      "scope_and_credit": "This is the full index domain of Eldar’s conjecture in A179875 revision 13, with positive moduli supported by the fourth %C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n > 1, gcd(n,n) = n makes the upper endpoint contribute zero. For n = 1 the only included term is 1 to the jth power.",
+      "clause": "reduced-residue-power-sums",
+      "conclusion": "The helper returns the sum of k raised to the selected power over exactly the positive coprime representatives in the interval.",
+      "definitions": "Finset.Icc 1 n gives the inclusive bounds, and Nat.Coprime k n selects precisely the pairs with gcd(k,n) = 1.",
+      "dependencies": "The definition uses Mathlib finite intervals, natural powers, finite-sum notation and the natural coprimality predicate.",
+      "hypotheses": "Positivity of n comes from the target domain. The coprimality test is local to each summand, where a failing test contributes zero.",
+      "nonvacuity": "The inclusive interval always contains 1 for positive n, and Nat.Coprime 1 n ensures a unit contribution to both used moments.",
+      "quantifiers": "There is a finite summation over the natural numbers k between 1 and n for each positive modulus. The mean uses j = 1 and j = 2.",
+      "scope_and_credit": "The first and second moments encode A023896 and A053818, respectively, as used by the unsigned fourth %C. The result concerns these two moments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the quotient is 1 divided by 1. For n > 1 the moments run over the positive reduced residues below n.",
+      "clause": "rational-antiharmonic-mean",
+      "conclusion": "The resulting value is the full rational quotient B(n), with its numerator and denominator the two source power sums.",
+      "definitions": "The numerator is totativeMoment at exponent 2. The denominator is totativeMoment at exponent 1. Each is cast to ℚ before division.",
+      "dependencies": "The mean uses the local totativeMoment definition, natural-to-rational casts and rational division supplied by Mathlib.",
+      "hypotheses": "On both positive moduli the once-powered sum contains the term 1 and its other terms are nonnegative, so division has a positive denominator.",
+      "nonvacuity": "For example the source gives B(10) = B(11) = 7, and the formula is defined for every positive modulus irrespective of equality.",
+      "quantifiers": "The same pointwise definition applies to each positive modulus n, including the second modulus n + 1 in the target.",
+      "scope_and_credit": "The unsigned fourth %C provides the defining quotient of A053818 by A023896. Krizek is credited in the sequence’s %A, and Eldar supplied the adjacency conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The literal k < h description in %N describes the representatives for h > 1. The inclusive definition encodes the archived modulus-one convention.",
+      "clause": "denominator-and-modulus-one",
+      "conclusion": "The first moment is positive throughout the domain. Both moments at 1 are equal to 1, giving B(1) = 1.",
+      "definitions": "The coprime summand at k = 1 has value 1 for both used powers, and the returned mean divides the cast moments in ℚ.",
+      "dependencies": "These consequences come from the local finite-sum and rational-quotient definitions, the Mathlib coprimality predicate and the positive binder.",
+      "hypotheses": "The premise 1 ≤ n guarantees k = 1 belongs to Finset.Icc 1 n. Natural-valued summands are nonnegative and 1 is coprime to every n.",
+      "nonvacuity": "The source begins its member list with modulus 1. At moduli 1 and 2 only the positive representative 1 survives, so their means agree.",
+      "quantifiers": "The denominator argument applies to every positive n and uses the one-term evaluation specifically at modulus 1.",
+      "scope_and_credit": "The boundary convention is supported by A179875’s first listed member and the archived A023896 and A053818 moment definitions. It retains the full range of Eldar’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integer Möbius values at 1 and 2 are 1 and −1. A nonsquarefree index has value zero and cannot meet the relevant sign condition.",
+      "clause": "moebius-function",
+      "conclusion": "The right side requires both signs in the displayed order, namely 1 at n and −1 at n + 1.",
+      "definitions": "ArithmeticFunction.moebius is Mathlib’s Möbius function. On squarefree inputs its value is the parity sign of the number of distinct prime factors.",
+      "dependencies": "The integer-valued arithmetic function and its evaluation are supplied by Mathlib, and conjunction is part of the target proposition.",
+      "hypotheses": "Positivity is the only domain premise. Squarefreeness follows at each index if its required Möbius sign holds.",
+      "nonvacuity": "The pair n = 1 and n + 1 = 2 satisfies the sign conjunction. The condition varies across the full positive domain.",
+      "quantifiers": "The same integer-valued arithmetic function is evaluated at an arbitrary positive index n and its successor.",
+      "scope_and_credit": "Eldar’s signed fifth %C identifies the Möbius function and fixes the ordered pair of required signs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 both sides hold. If either Möbius value is zero, the conjunction fails and the asserted criterion rules out equality.",
+      "clause": "adjacency-biconditional",
+      "conclusion": "Adjacent rational equality yields both ordered signs, and the ordered signs yield adjacent rational equality. Lean represents both directions with ↔.",
+      "definitions": "The left side compares the two local rational means. The right side is a conjunction of equalities for the integer-valued Möbius function.",
+      "dependencies": "The proposition uses the two locally defined rational means and Mathlib’s Möbius function. The pinned TrureTuring result supplies a separate proof of the same type.",
+      "hypotheses": "Positivity of n ensures both means are in the intended domain. Each implication takes its respective side of the biconditional as premise.",
+      "nonvacuity": "The known first member n = 1 realizes both predicates. At n = 2, the first Möbius sign is −1 and the means at 2 and 3 are distinct.",
+      "quantifiers": "Both directions are asserted at the same universally quantified positive index n. Its successor is determined by n.",
+      "scope_and_credit": "The %N and the signed fifth %C give two descriptions of membership in the same sequence, supporting the biconditional. Eldar posed it, and TrureTuring supplies the pinned formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5b245aad05aa196c58cb94424a1cdb6b2a5821c4b8d9582fac5ddc7aa9c99055",
+  "repository": "lean4human/L4H-20261209-210143-3913-EldarA179875AntiharmonicAdjacency",
+  "reviewer_operation": "site-review-TVPoSvf44Mu_PPeyulTzHrr19VweHEwOITSqjOFvj38",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The whole fixed OEIS revision 13 was read. Line 10 (%N) gives membership by equality of successive antiharmonic means. Line 14 (fourth %C) gives the ratio of the second and first coprime moments, with the first listed member and the archived moment convention accounting for modulus one. Line 15 (fifth %C) gives Eldar’s second characterization of those same members, including both explicitly ordered Möbius signs. Together these clauses require both implications for every positive index. Lines 11–13 give cross-references or auxiliary descriptions, and lines 16–18 give the finite table, an example and related sequences. These locations contain no further direct question in this revision. Line 21 (%A) credits Krizek for the sequence, the signed final %C credits Eldar for the conjecture, and the pinned TrureTuring declaration supplies the later formal proof.",
+  "source_digest": "1d6a74ceb9865e65eaf5f71253978a28e8691a6d0ed0430130b4d8d56d8dc21e",
+  "target_id": "proposition"
+}

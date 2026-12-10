@@ -24,6 +24,30 @@
           "value": "两个莫比乌斯函数值即可判定相邻模数的有理数反调和平均数是否相等。等价地，两个模数都须无平方因子，且前者的不同素因子数为偶数，后者为奇数。"
         }
       },
+      "review": {
+        "boundary_cases": "The inclusive interval yields both moments equal to one at modulus one. At larger moduli coprimality excludes the upper endpoint, as in the OEIS description.",
+        "correspondence": {
+          "conclusion": "Equality between the means at n and n + 1 is equivalent to the simultaneous signs 1 at n and −1 at n + 1.",
+          "correspondence": "The natural binder encodes positive indices. Finset.Icc and Nat.Coprime give the prescribed representative set, ℚ division gives the defining ratio, and ↔ gives both implications.",
+          "definitions": "The displayed moments sum powers one and two of the positive coprime representatives. Their ratio in ℚ is the antiharmonic mean.",
+          "hypotheses": "The only global premise is 1 ≤ n for a natural index. The finite-sum coprimality condition determines the summands.",
+          "reviewer": "site-review-TVPoSvf44Mu_PPeyulTzHrr19VweHEwOITSqjOFvj38",
+          "scope": "The target covers the complete membership conjecture in the final %C and the fourth %C definition of the mean. Related sequence entries have separate scope.",
+          "source_statement": "OEIS A179875 revision 13 gives sequence membership by adjacent antiharmonic equality in %N and proposes the Möbius characterization in the signed fifth %C."
+        },
+        "dependencies": "Target.lean imports Mathlib for finite sums, arithmetic and the Möbius function. The separate solution cites the pinned TrureTuring declaration for a proof.",
+        "domains": "The modulus and finite-sum indices are natural numbers, the two moments are natural-valued, the means are rational-valued, and the Möbius values are integers.",
+        "evidence": {
+          "audit_sha256": "7e15abbd0816fb5d12273b9f0c6ab718f8cf6ab21ebc557ec9598c71a40a0bd7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5b245aad05aa196c58cb94424a1cdb6b2a5821c4b8d9582fac5ddc7aa9c99055"
+        },
+        "nonvacuity": "The positive domain contains every successor. The coprime summand at one keeps the denominator positive, and the index one realizes the equality and both signs.",
+        "preparer": "site-publication-7e18029be7cb82c20d28623284010f48e14b67ba",
+        "reviewer": "site-review-TVPoSvf44Mu_PPeyulTzHrr19VweHEwOITSqjOFvj38",
+        "source_sha256": "1d6a74ceb9865e65eaf5f71253978a28e8691a6d0ed0430130b4d8d56d8dc21e",
+        "target_digest": "a7611d967aa890fa1d0c2c17c865fd1a5d74893d17cfdf8ff039056be127459b"
+      },
       "source": {
         "authors": [
           "Amiram Eldar"
@@ -34,7 +58,7 @@
         "revision": "7e18029be7cb82c20d28623284010f48e14b67ba",
         "sha256": "1d6a74ceb9865e65eaf5f71253978a28e8691a6d0ed0430130b4d8d56d8dc21e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a7611d967aa890fa1d0c2c17c865fd1a5d74893d17cfdf8ff039056be127459b"
     }
   }
